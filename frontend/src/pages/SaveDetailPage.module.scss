@@ -1,0 +1,406 @@
+@use '../styles/abstracts/variables' as *;
+@use '../styles/abstracts/mixins' as *;
+
+.page {
+  padding: 28px 32px;
+  min-height: 100%;
+
+  @media (max-width: 960px) {
+    padding: 20px 16px;
+  }
+}
+
+.inner {
+  max-width: 960px;
+  width: 100%;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.loading {
+  padding: 60px 32px;
+  font-size: $text-sm;
+  color: $color-text-muted;
+  text-align: center;
+}
+
+.backBtn {
+  @include back-button;
+}
+
+// ─── Thumbnail ────────────────────────────────────
+
+.thumb {
+  width: 100%;
+  height: 260px;
+  border-radius: $border-radius-lg;
+  overflow: hidden;
+  border: 0.5px solid $color-border;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+// ─── Header ───────────────────────────────────────
+
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.siteRow {
+  @include flex-gap(8px);
+  flex-wrap: wrap;
+}
+
+.favicon {
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+.siteName {
+  font-size: $text-xs;
+  color: $color-text-muted;
+}
+
+.typeBadge {
+  font-size: 10px;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: $border-radius-full;
+  border: 0.5px solid;
+  background: rgba(0, 0, 0, 0.8);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.title {
+  font-size: $text-xl;
+  font-weight: 500;
+  color: $color-text-primary;
+  line-height: 1.4;
+}
+
+.description {
+  font-size: $text-sm;
+  color: $color-text-secondary;
+  line-height: 1.7;
+}
+
+.headerActions {
+  @include flex-gap(8px);
+  margin-top: 4px;
+}
+
+.openBtn {
+  @include premium-button;
+  height: 36px;
+}
+
+.iconBtn {
+  @include flex-center;
+  width: 34px;
+  height: 34px;
+  border-radius: $border-radius-md;
+  color: $color-text-muted;
+  border: 0.5px solid $color-border;
+  background: transparent;
+  transition: all 0.15s;
+
+  &:hover {
+    border-color: $color-border-hover;
+    color: $color-text-primary;
+  }
+
+  &.favorited { color: #f87171; border-color: rgba(248,113,113,0.3); }
+  &.deleteBtn:hover {
+    color: $color-danger;
+    border-color: rgba(248,113,113,0.3);
+    background: rgba(248,113,113,0.08);
+  }
+}
+
+// ─── Two column grid ──────────────────────────────
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: 24px;
+  width: 100%;
+  
+  @media (max-width: 960px) {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+}
+
+.left {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.right {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  height: 0;      
+  min-height: 100%; 
+  
+  @media (max-width: 960px) {
+    height: auto;
+    min-height: 0;
+  }
+
+  .section {
+    flex: 1;
+    min-height: 0; 
+    overflow: hidden;
+  }
+}
+
+// ─── Section ──────────────────────────────────────
+
+.section {
+  @include card;
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.sectionHeader {
+  h3 {
+    font-size: $text-sm;
+    font-weight: 500;
+    color: $color-text-secondary;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    font-size: 11px;
+  }
+}
+
+.emptyText {
+  font-size: $text-xs;
+  color: $color-text-muted;
+  font-style: italic;
+}
+
+// ─── Note ─────────────────────────────────────────
+
+.noteInput {
+  background: $color-bg-tertiary;
+  border: 0.5px solid $color-border;
+  border-radius: $border-radius-md;
+  padding: 10px 12px;
+  font-size: $text-sm;
+  color: $color-text-primary;
+  line-height: 1.6;
+  min-height: 110px;
+  max-height: 360px;
+  overflow-y: auto;
+  resize: vertical;
+  @include custom-scrollbar;
+  transition: border-color 0.15s;
+
+  &::placeholder { color: $color-text-muted; }
+  &:focus { border-color: $color-accent; outline: none; }
+}
+
+.noteActions {
+  @include flex-between;
+}
+
+.saved {
+  font-size: $text-xs;
+  color: $color-success;
+}
+
+.saveNoteBtn {
+  @include premium-button;
+  height: 32px;
+  padding: 0 16px;
+
+  &:disabled { opacity: 0.4; cursor: not-allowed; &::before { display: none; } }
+}
+
+// ─── Highlights ───────────────────────────────────
+.highlights {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.highlight {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 12px 14px;
+  background: $color-bg-tertiary;
+  border-radius: $border-radius-md;
+  border: 0.5px solid $color-border;
+  position: relative;
+
+  p {
+    flex: 1;
+    font-size: $text-sm;
+    color: $color-text-secondary;
+    line-height: 1.6;
+    margin: 0;
+  }
+}
+
+.highlightBar {
+  width: 3px;
+  border-radius: 2px;
+  background: $color-accent;
+  flex-shrink: 0;
+  align-self: stretch;
+}
+
+.removeHighlight {
+  color: $color-text-muted;
+  flex-shrink: 0;
+  padding: 4px;
+  border-radius: 6px;
+  transition: all 0.1s;
+  cursor: pointer;
+
+  &:hover { color: $color-danger; background: rgba($color-danger, 0.08); }
+}
+
+.addHighlightWrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 12px;
+  border-top: 0.5px solid $color-border;
+  padding-top: 20px;
+}
+
+.limitMessage {
+  @include flex-gap(10px);
+  padding: 12px 14px;
+  background: rgba($color-danger, 0.05);
+  border: 0.5px solid rgba($color-danger, 0.2);
+  border-radius: $border-radius-md;
+  font-size: $text-xs;
+  color: $color-danger;
+  font-weight: 500;
+
+  svg {
+    flex-shrink: 0;
+  }
+}
+
+.highlightInput {
+  background: $color-bg-tertiary;
+  border: 0.5px solid $color-border;
+  border-radius: $border-radius-md;
+  padding: 12px 14px;
+  font-size: $text-sm;
+  color: $color-text-primary;
+  line-height: 1.6;
+  min-height: 48px;
+  overflow: hidden; // Remove scrollbar
+  resize: none;      // Manual resize via logic
+  transition: border-color 0.15s;
+
+  &::placeholder { color: $color-text-muted; }
+  &:focus { border-color: $color-accent; outline: none; }
+}
+
+.highlightActions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.charCount {
+  font-size: 11px;
+  color: $color-text-muted;
+  font-weight: 500;
+}
+
+.addHighlightBtn {
+  @include premium-button;
+  height: 34px;
+  padding: 0 16px;
+
+  &:disabled { opacity: 0.4; cursor: not-allowed; &::before { display: none; } }
+}
+
+// ─── Tags list ────────────────────────────────────
+
+.tagsList, .collectionsList {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+  overflow-y: auto;
+  min-height: 0;
+  overscroll-behavior: contain;
+  @include custom-scrollbar;
+
+  @media (max-width: 1024px) {
+    max-height: 240px;
+  }
+}
+
+.tagItem, .colItem {
+  @include flex-gap(8px);
+  width: 100%;
+  padding: 7px 10px;
+  border-radius: $border-radius-md;
+  font-size: $text-sm;
+  color: $color-text-secondary;
+  text-align: left;
+  transition: background 0.1s, color 0.1s;
+
+  &:hover {
+    background: $color-bg-hover;
+    color: $color-text-primary;
+  }
+}
+
+.tagSelected, .colSelected {
+  color: $color-accent;
+  background: $color-accent-subtle;
+}
+
+.tagDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.colName {
+  flex: 1;
+  @include truncate;
+}
+
+// ─── Meta info ────────────────────────────────────
+
+.metaList {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.metaItem {
+  @include flex-between;
+  font-size: $text-xs;
+
+  span:first-child { color: $color-text-muted; }
+  span:last-child { color: $color-text-secondary; }
+}

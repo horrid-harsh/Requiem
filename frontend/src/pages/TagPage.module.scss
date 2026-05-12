@@ -1,0 +1,135 @@
+@use '../styles/abstracts/variables' as *;
+@use '../styles/abstracts/mixins' as *;
+
+.page {
+  @include page-layout;
+}
+
+.loading {
+  font-size: $text-sm;
+  color: $color-text-muted;
+  padding: 40px 0;
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.back {
+  @include back-button;
+}
+
+.meta {
+  @include flex-gap(12px);
+
+  h1 {
+    font-size: $text-xl;
+    font-weight: 500;
+    color: $color-text-primary;
+  }
+
+  p {
+    font-size: $text-sm;
+    color: $color-text-muted;
+    margin-top: 3px;
+  }
+}
+
+.tagDot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.grid {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: repeat(1, 1fr);
+  width: 100%;
+
+  @media (min-width: 540px) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @media (min-width: 1024px) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  @media (min-width: 1280px) {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.empty {
+  @include flex-col(6px);
+  padding: 80px 0;
+  text-align: center;
+
+  p {
+    font-size: $text-md;
+    font-weight: 500;
+    color: $color-text-primary;
+  }
+
+  span {
+    font-size: $text-sm;
+    color: $color-text-muted;
+  }
+}
+
+.metaRow {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.headerActions {
+  @include flex-gap(12px);
+  flex-shrink: 0;
+}
+
+.menuWrap { position: relative; }
+
+.menuBtn {
+  @include flex-center;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  color: #555;
+  transition: color 0.1s, background 0.1s;
+
+  &:hover {
+    color: #f0f0f0;
+    background: #1e1e1e;
+  }
+}
+
+.menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  background: #111111;
+  border: 0.5px solid rgba(255,255,255,0.1);
+  border-radius: 10px;
+  padding: 4px;
+  min-width: 160px;
+  z-index: 50;
+}
+
+.menuItem {
+  @include flex-gap(8px);
+  width: 100%;
+  padding: 7px 10px;
+  border-radius: 6px;
+  font-size: 13px;
+  color: #888;
+  text-align: left;
+  transition: background 0.1s, color 0.1s;
+
+  &:hover { background: #1e1e1e; color: #f0f0f0; }
+  &.danger { color: #f87171; &:hover { background: rgba(248,113,113,0.08); } }
+}

@@ -1,0 +1,41 @@
+@use '../../styles/abstracts/variables' as *;
+@use '../../styles/abstracts/mixins' as *;
+
+.wrap {
+  height: 100dvh;
+  @include flex-col-center;
+  background-color: $color-bg-primary;
+  padding: $space-8;
+  text-align: center;
+  gap: $space-6;
+  font-family: 'Neue Machina', $font-sans;
+  overflow: hidden;
+}
+
+.logoContainer {
+  width: 80%;
+  max-width: 320px;
+  @include flex-center;
+}
+
+.logo {
+  width: 100%;
+  height: auto;
+  user-select: none;
+}
+
+.message {
+  font-size: clamp(1rem, 4.5vw, 1.1rem);
+  font-weight: 300;
+  color: rgba($color-text-primary, 0.6);
+  line-height: 1.6;
+  max-width: 280px;
+  letter-spacing: 0.02em;
+  margin: 0;
+
+  strong {
+    font-weight: 500;
+    color: $color-text-primary;
+    white-space: nowrap;
+  }
+}

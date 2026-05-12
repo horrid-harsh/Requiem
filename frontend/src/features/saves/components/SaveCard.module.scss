@@ -1,0 +1,240 @@
+@use "../../../styles/abstracts/variables" as *;
+@use "../../../styles/abstracts/mixins" as *;
+
+.card {
+  @include card;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+  z-index: 1;
+  transition: all 0.3s cubic-bezier(.4, 0, .2, 1);
+
+  &.menuOpen {
+    overflow: visible !important;
+    z-index: 100 !important;
+  }
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+    background: radial-gradient(
+      800px circle at 50% -10%,
+      rgba(var(--type-color-rgb), 0.12),
+      transparent 40%
+    );
+  }
+
+  &:hover:not(.selected) {
+    @include hover-glow(var(--type-color-rgb));
+    z-index: 10;
+    .actions {
+      opacity: 1;
+    }
+  }
+
+  &.selected {
+    border: 1.5px solid $color-accent !important;
+    background: rgba($color-accent, 0.04);
+  }
+
+  &.selectionMode {
+    cursor: pointer;
+    
+    &:hover {
+      transform: translateY(-2px);
+      border-color: rgba($color-accent, 0.4);
+    }
+  }
+}
+
+// ─── Checkbox Overlay ─────────────────────────────
+.checkboxWrap {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 20;
+  padding: 4px;
+  opacity: 0;
+  transition: opacity 0.2s;
+  cursor: pointer;
+
+  &.checked {
+    opacity: 1;
+  }
+
+  .selectionMode & {
+    opacity: 1;
+  }
+}
+
+.checkbox {
+  width: 18px;
+  height: 18px;
+  border-radius: 4px;
+  border: 1.5px solid rgba(255, 255, 255, 0.3);
+  background: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  @include flex-center;
+  transition: all 0.2s;
+
+  .checked & {
+    background: $color-accent;
+    border-color: $color-accent;
+  }
+
+  &:hover {
+    border-color: $color-accent;
+    transform: scale(1.1);
+  }
+}
+
+// ─── Thumbnail ────────────────────────────────────
+
+.thumb {
+  height: 120px;
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  background: rgba(var(--type-color-rgb), 0.03);
+  border-radius: $border-radius-lg $border-radius-lg 0 0;
+  z-index: 2; // Above the hover gradient before element
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.2s;
+  }
+
+  &:hover img {
+    transform: scale(1.03);
+  }
+}
+
+.thumbPlaceholder {
+  @include flex-center;
+  height: 100%;
+  font-size: $text-sm;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+}
+
+.typeBadge {
+  position: absolute;
+  bottom: 8px;
+  left: 8px;
+  font-size: 10px;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: $border-radius-full;
+  border: 0.5px solid;
+  background: rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+// ─── Body ─────────────────────────────────────────
+
+.body {
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+  position: relative;
+  z-index: 2; // Above the hover gradient before element
+}
+
+.site {
+  @include flex-gap(5px);
+  font-size: $text-xs;
+  color: $color-text-muted;
+
+  img {
+    width: 12px;
+    height: 12px;
+    border-radius: 2px;
+  }
+}
+
+.title {
+  font-size: $text-sm;
+  font-weight: 500;
+  color: $color-text-primary;
+  @include line-clamp(2);
+  cursor: pointer;
+  line-height: 1.4;
+
+  &:hover {
+    color: $color-accent;
+  }
+}
+
+.note {
+  font-size: $text-xs;
+  color: $color-text-secondary;
+  @include line-clamp(2);
+  line-height: 1.5;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 2px;
+}
+
+.tag {
+  font-size: 10px;
+  padding: 2px 7px;
+  border-radius: $border-radius-full;
+  border: 0.5px solid;
+  font-weight: 500;
+}
+
+// ─── Actions ──────────────────────────────────────
+
+.actions {
+  @include flex-gap(4px);
+  padding: 8px 12px;
+  border-top: 0.5px solid $color-border;
+  opacity: 0;
+  transition: opacity 0.15s;
+  overflow: visible;
+  position: relative;
+  z-index: 2; // Above the hover gradient before element
+}
+
+.actionBtn {
+  @include flex-center;
+  width: 28px;
+  height: 28px;
+  min-width: 28px;
+  border-radius: $border-radius-sm;
+  color: $color-text-muted;
+  transition:
+    color 0.1s,
+    background 0.1s;
+
+  &:hover {
+    color: $color-text-primary;
+    background: $color-bg-hover;
+  }
+
+  &.favorited {
+    color: #f87171;
+  }
+}

@@ -1,0 +1,378 @@
+@use "sass:color";
+@use "../styles/abstracts/variables" as *;
+@use "../styles/abstracts/mixins" as *;
+
+.heading {
+  margin-bottom: 40px;
+  text-align: center;
+
+  h1 {
+    font-size: 28px;
+    font-weight: 600;
+    color: $color-text-primary;
+    margin-bottom: 8px;
+    letter-spacing: -0.02em;
+  }
+
+  p {
+    font-size: $text-base;
+    color: $color-text-secondary;
+
+    a {
+      color: $color-text-primary;
+      font-weight: 500;
+      text-decoration: none;
+
+      &:hover {
+        text-decoration: underline;
+      }
+    }
+  }
+}
+
+.error {
+  background: rgba($color-danger, 0.1);
+  border: 1px solid rgba($color-danger, 0.2);
+  border-radius: $border-radius-lg;
+  padding: 12px 16px;
+  font-size: $text-sm;
+  color: $color-danger;
+  margin-bottom: 24px;
+  text-align: center;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  width: 100%;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+
+  label {
+    font-size: $text-sm;
+    color: rgba($color-text-primary, 0.9);
+    font-weight: 500;
+  }
+
+  input {
+    background: $color-input-bg;
+    backdrop-filter: blur(4px);
+    border: 1px solid $color-border;
+    border-radius: $border-radius-lg;
+    padding: 12px 16px;
+    font-size: $text-base;
+    color: $color-text-primary;
+    caret-color: $color-text-primary;
+    transition: all 0.2s ease;
+
+    &::placeholder {
+      color: $color-text-muted;
+    }
+
+    &:hover {
+      border-color: rgba($color-text-primary, 0.2);
+      background: color.adjust($color-input-bg, $lightness: 3%);
+    }
+
+    &:focus {
+      border-color: rgba($color-text-primary, 0.4);
+      background: color.adjust($color-input-bg, $lightness: 5%);
+      outline: none;
+      box-shadow: 0 0 0 4px rgba($color-text-primary, 0.05);
+    }
+
+    &:-webkit-autofill,
+    &:-webkit-autofill:hover,
+    &:-webkit-autofill:focus,
+    &:-webkit-autofill:active {
+      -webkit-box-shadow: 0 0 0 1000px $color-input-bg inset !important;
+      -webkit-text-fill-color: $color-text-primary !important;
+      caret-color: $color-text-primary !important;
+      color: $color-text-primary !important;
+      transition:
+        background-color 5000s ease-in-out 0s,
+        color 5000s ease-in-out 0s;
+    }
+  }
+  .passwordWrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+
+    input {
+      padding-right: 48px; // Make space for the icon
+      width: 100%;
+    }
+
+    .eyeButton {
+      position: absolute;
+      right: 12px;
+      background: none;
+      border: none;
+      padding: 8px;
+      @include flex-center;
+      color: $color-text-muted;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      border-radius: $border-radius-lg;
+
+      &:hover {
+        color: $color-text-primary;
+        background: rgba($color-text-primary, 0.05);
+      }
+
+      svg {
+        width: 20px;
+        height: 20px;
+      }
+    }
+  }
+
+  .fieldError {
+    font-size: 11px;
+    color: $color-danger;
+    margin-top: 2px;
+    font-weight: 500;
+  }
+
+  input.inputError {
+    border-color: rgba($color-danger, 0.4);
+    background: rgba($color-danger, 0.02);
+
+    &:focus {
+      border-color: rgba($color-danger, 0.6);
+      box-shadow: 0 0 0 4px rgba($color-danger, 0.05);
+    }
+  }
+
+  .forgotPassRow {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 4px;
+
+    a {
+      font-size: 12px;
+      color: $color-text-muted;
+      text-decoration: none;
+      transition: color 0.2s ease;
+
+      &:hover {
+        color: $color-text-primary;
+        text-decoration: underline;
+      }
+    }
+  }
+}
+
+.btn {
+  margin-top: 8px;
+  width: 100%;
+  background: $color-text-primary;
+  color: $color-bg-primary;
+  border: none;
+  border-radius: $border-radius-lg;
+  padding: 14px;
+  font-size: $text-base;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+
+  &:hover {
+    opacity: 0.9;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(255, 255, 255, 0.1);
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+  }
+}
+
+.switchText {
+  margin-top: 32px;
+  font-size: $text-sm;
+  color: $color-text-secondary;
+  text-align: center;
+
+  a {
+    color: $color-text-primary;
+    font-weight: 500;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}
+.verificationSuccess {
+  text-align: center;
+  padding: 20px 0;
+
+  .icon {
+    @include flex-center;
+    margin: 0 auto 32px;
+    position: relative;
+    width: 80px;
+    height: 80px;
+
+    svg {
+      width: 100%;
+      height: 100%;
+      filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.2));
+    }
+
+    &.success {
+      animation: pulse-success 2s infinite ease-in-out;
+      color: #10b981; // Green
+    }
+
+    &.error {
+      animation: shake 0.5s ease-in-out;
+      color: #ef4444; // Red
+    }
+
+    &.loading {
+      animation: spin 2s linear infinite;
+      color: $color-text-secondary;
+    }
+  }
+
+  @keyframes pulse-success {
+    0% { transform: scale(1); filter: drop-shadow(0 0 0 rgba(16, 185, 129, 0)); }
+    50% { transform: scale(1.05); filter: drop-shadow(0 0 15px rgba(16, 185, 129, 0.4)); }
+    100% { transform: scale(1); filter: drop-shadow(0 0 0 rgba(16, 185, 129, 0)); }
+  }
+
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    75% { transform: translateX(5px); }
+  }
+
+  @keyframes spin {
+    to { transform: rotate(360deg); }
+  }
+
+  h2 {
+    font-size: 24px;
+    font-weight: 600;
+    color: $color-text-primary;
+    margin-bottom: 12px;
+  }
+
+  p {
+    font-size: $text-base;
+    color: $color-text-secondary;
+    line-height: 1.6;
+    margin-bottom: 32px;
+  }
+}
+
+.resendContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+}
+
+.resendBtn {
+  background: rgba($color-text-primary, 0.05);
+  color: $color-text-primary;
+  border: 1px solid rgba($color-text-primary, 0.1);
+  border-radius: $border-radius-lg;
+  padding: 14px;
+  font-size: $text-sm;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  width: 100%;
+
+  &:hover:not(:disabled) {
+    background: rgba($color-text-primary, 0.08);
+    border-color: rgba($color-text-primary, 0.2);
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    color: $color-text-muted;
+  }
+}
+
+.secondaryBtn {
+  display: block;
+  text-align: center;
+  color: $color-text-secondary;
+  font-size: $text-sm;
+  font-weight: 500;
+  text-decoration: none;
+  padding: 8px;
+  transition: color 0.2s;
+
+  &:hover {
+    color: $color-text-primary;
+  }
+}
+
+.divider {
+  display: flex;
+  align-items: center;
+  margin: 24px 0;
+  color: $color-text-muted;
+  font-size: 12px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+
+  &::before,
+  &::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: rgba($color-text-primary, 0.1);
+  }
+
+  &::before { margin-right: 16px; }
+  &::after { margin-left: 16px; }
+}
+
+.googleBtn {
+  @include flex-center;
+  gap: 12px;
+  width: 100%;
+  background: rgba(255, 255, 255, 0.03);
+  color: $color-text-primary;
+  border: 1px solid rgba($color-text-primary, 0.1);
+  border-radius: $border-radius-lg;
+  padding: 12px;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.07);
+    border-color: rgba($color-text-primary, 0.2);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
+
+  svg {
+    width: 20px;
+    height: 20px;
+  }
+}
